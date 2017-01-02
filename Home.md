@@ -1,2 +1,4 @@
 Welcome to the Easy Photography Portfolio wiki!
-[Useful Snippets](https://github.com/justnorris/easy-photography-portfolio/wiki/Useful-Snippets)
+
+Table of Contents
+* [Useful Snippets](https://github.com/justnorris/easy-photography-portfolio/wiki/Useful-Snippets)

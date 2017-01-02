@@ -1,1 +1,1 @@
-Welcome to the easy-photography-portfolio wiki!
+Welcome to the Easy Photography Portfolio wiki!

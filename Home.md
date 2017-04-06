@@ -1,7 +1,4 @@
-I'm going to add a few useful snippets for the plugin here.
-
-
-### Register a New layout
+# Register a New layout
 New layouts must extend either 
 
 `Photography_Portfolio\Frontend\Layout\Single\Single_Portfolio_Layout`
@@ -61,9 +58,26 @@ add_action(
 	});
 ```
 
+# Change the defaults
+When extending the plugin (either in an extension or a theme) you might want to have a different default. For example, if you create a custom horizontal layout for a theme, you might want to set that horizontal layout as the default, instead of making the user select that layout manually.
+```
+
+add_action( 'phort/core/loaded', 'prefix_modify_portfolio_defaults' );
+function prefix_modify_portfolio_defaults() {
+
+	phort_set_defaults(
+		[
+			'single_portfolio_layout' => 'packed',
+			'archive_description'     => 'enable',
+		]
+	);
+
+}
+```
 
 
-### Alter featured image sizes
+
+# Alter featured image size
 The portfolio uses "large" image sizes by default. If you're making a theme compatible with the plugin, you might want to alter/optimize the image size.
 To do that you can use filters `phort/archive/$slug/attached_sizes` and `phort/single/$slug/attached_sizes`, for example:
 

@@ -60,7 +60,7 @@ add_action(
 
 # Change the defaults
 When extending the plugin (either in an extension or a theme) you might want to have a different default. For example, if you create a custom horizontal layout for a theme, you might want to set that horizontal layout as the default, instead of making the user select that layout manually.
-```
+```php
 
 add_action( 'phort/core/loaded', 'prefix_modify_portfolio_defaults' );
 function prefix_modify_portfolio_defaults() {
@@ -97,3 +97,33 @@ function theme_prefix_adjust_phort_masonry_sizes( $attached_sizes ) {
 }
 
 ```
+
+
+# Change settings on the fly
+Easy Photography Portfolio allows you to change settings programmatically. This is useful to, for example, change portfolio layout based on the portfolio category you're in. 
+
+
+```php
+
+add_filter( 'phort_option_portfolio_layout', function ( $default ) {
+
+	// this is where you do stuff
+	$conditions = [
+		'A masonry category'         => 'masonry',
+		'Another category name'      => 'horizontal',
+	];
+
+
+	// don't touch this
+	foreach ( $conditions as $condition => $layout ) {
+		if ( is_tax( 'phort_post_category', $condition ) ) {
+			return $layout;
+		}
+	}
+
+	return $default;
+} );
+
+```
+
+
